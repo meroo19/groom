@@ -35,7 +35,32 @@ header.sc{background:rgba(250,248,243,.92);backdrop-filter:blur(10px);box-shadow
 #nav.open{max-height:340px;box-shadow:0 12px 24px rgba(78,65,48,.08)}
 #nav a{padding:12px;text-decoration:none;font-weight:500;border-top:1px solid var(--cream)}
 /* hero */
-#hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,var(--off) 55%,var(--cream) 100%)}
+#hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 90px 20px 70px;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+/* Fixed Home Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #fff 0%,
+    var(--off) 55%,
+    var(--cream) 100%
+  );
+}
 .fl{position:absolute;pointer-events:none;width:min(62vw,340px);height:auto;opacity:0;animation:fade 2s 2.6s forwards}
 .fl.tr{top:-10px;right:-10px;transform-origin:100% 0;animation:fade 2s 2.6s forwards,sway 9s 4s ease-in-out infinite}
 .fl.bl{bottom:-10px;left:-10px;transform:rotate(180deg);transform-origin:0 100%;animation:fade 2s 2.8s forwards,sway2 10s 4s ease-in-out infinite}
@@ -116,3 +141,78 @@ h1 em{font:400 1.5rem "Amiri",serif;color:var(--gold);font-style:normal}
  .fl{width:420px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+/* =================================
+   FIXED HOME BACKGROUND
+================================= */
+
+/* تثبيت طبقة الخلفية */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* خلفية الهوم الأصلية */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #fff 0%,
+    var(--off) 55%,
+    var(--cream) 100%
+  );
+}
+
+/* فرع الشجرة الثابت */
+/* فرع الشجرة الثابت */
+body::after {
+  content: "";
+  position: fixed;
+  top: -10px;
+  right: -10px;
+
+  /* الحجم الأصلي الكبير */
+  width: min(62vw, 420px);
+  height: min(85vw, 570px);
+
+  z-index: -1;
+  pointer-events: none;
+
+  background: url("assets/images/flowers-corner.svg")
+    top right / 100% 100% no-repeat;
+
+  transform-origin: top right;
+  animation: fixedBranch 6s ease-in-out infinite;
+}
+
+/* حركة تمايل أوضح */
+@keyframes fixedBranch {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+/* إزالة خلفية الهوم القديمة */
+#hero {
+  background: transparent;
+}
+
+/* إخفاء الفروع القديمة الموجودة داخل الهوم */
+#hero .fl {
+  display: none;
+}
+
+/* جعل الخلفية مستمرة خلف جميع الأقسام */
+.beige,
+.cream,
+.gold,
+#closing {
+  background: transparent;
+}

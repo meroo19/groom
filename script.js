@@ -7,7 +7,7 @@ const CONFIG = {
   utcOffset: 2, // توقيت القاهرة (UTC+2 في الشتاء)
   start: "6:00 مساءً",
   dinner: "7:30 – 8:00 مساءً",
-  venue: "قاعة الياسمين",
+  venue: "نادي نقابة المهندسين , قاعة الياسمين",
   mapUrl: "https://maps.app.goo.gl/JqmaKJZ2kGxKFoYo6"
 };
 /* ========================================= */
