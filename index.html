@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة زفاف</title>
+<meta name="description" content="دعوة زفاف أحمد ومريم">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div id="splash" aria-hidden="true">
+ <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+ <span class="ruq" data-bind="monogram"></span>
+</div>
+
+<header id="top">
+ <a class="logo ruq" href="#hero" data-bind="monogram"></a>
+ <button id="menuBtn" aria-label="القائمة" aria-expanded="false"><i></i><i></i></button>
+ <nav id="nav">
+  <a href="#invitation">الدعوة</a><a href="#couple">العروسان</a><a href="#details">التفاصيل</a><a href="#dinner">العشاء</a><a href="#location">الموقع</a>
+ </nav>
+</header>
+
+<main>
+<section id="hero">
+ <img class="fl tr" src="assets/images/flowers-corner.svg" alt="" aria-hidden="true">
+ <img class="fl bl" src="assets/images/flowers-corner.svg" alt="" aria-hidden="true">
+ <div class="hero-in">
+  <p class="kicker">ندعوكم لمشاركتنا فرحتنا</p>
+  <h1><span class="groom-n" data-bind="groom.first"></span><em>و</em><span class="ruq bride-n" data-bind="bride.first"></span></h1>
+  
+  <div class="hero-date"><span data-bind="dayName"></span><b data-bind="dateText"></b></div>
+  <a class="btn" href="#invitation">افتح دعوتنا</a>
+ </div>
+ <a class="scroll" href="#invitation" aria-label="التالي"><i></i></a>
+</section>
+
+<section id="invitation" class="band rv">
+ <div class="wrap narrow center">
+  <img class="divider" src="assets/images/flowers-band.svg" alt="" aria-hidden="true">
+  <p class="bism">بسم الله الرحمن الرحيم</p>
+  <blockquote class="ayah">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً<cite>سورة الروم – الآية 21</cite></blockquote>
+  <h2 class="h2">بكل الحب والسعادة</h2>
+  <p class="msg">يتشرف <b data-bind="groom.ar"></b> & <b data-bind="bride.ar"></b><br>بدعوتكم لمشاركتنا أجمل لحظات العمر، فوجودكم يسعدنا ويكمل فرحتنا.</p>
+ </div>
+</section>
+
+<section id="couple" class="band beige rv">
+ <div class="wrap couple">
+  <div class="person"><span class="role">العريس</span><h2 class="gname" data-bind="groom.ar"></h2><p class="en" data-bind="groom.en"></p></div>
+  <div class="amp ruq">و</div>
+  <div class="person"><span class="role">العروسة</span><h2 class="ruq bname" data-bind="bride.ar"></h2><p class="en" data-bind="bride.en"></p></div>
+ </div>
+</section>
+
+<section id="details" class="band rv">
+ <div class="wrap">
+  <h2 class="h2 center">تفاصيل الفرح</h2>
+  <div class="grid3">
+   <article class="info"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3>التاريخ</h3><p><span data-bind="dayName"></span><br><b data-bind="dateText"></b></p></article>
+   <article class="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>بداية الاحتفال</h3><p>الساعة <b data-bind="start"></b><br>استقبال أحبابنا</p></article>
+   <article class="info"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>المكان</h3><p><b data-bind="venue"></b></p></article>
+  </div>
+ </div>
+</section>
+
+<section id="countdown" class="band gold rv">
+ <div class="wrap center">
+  <h2 class="h2">باقي على فرحتنا</h2>
+  <div class="count" id="count">
+   <div><b data-u="d">0</b><span>يوم</span></div><div><b data-u="h">0</b><span>ساعة</span></div><div><b data-u="m">0</b><span>دقيقة</span></div><div><b data-u="s">0</b><span>ثانية</span></div>
+  </div>
+  <p class="done-msg" id="doneMsg" hidden>حان موعد الفرح، نتشرف بحضوركم</p>
+ </div>
+</section>
+
+<section id="dinner" class="band rv">
+ <div class="wrap narrow center">
+  <svg class="ico" viewBox="0 0 24 24"><path d="M4 15h16a8 8 0 0 0-16 0zM3 19h18M12 7V5"/></svg>
+  <h2 class="h2">العشاء</h2>
+  <p class="big">الساعة <b data-bind="dinner"></b></p>
+  <p class="msg">سيتم تجهيز وتقديم العشاء خلال هذا الوقت بكل حب وعناية، ليكتمل لقاؤنا بأجمل صورة.</p>
+ </div>
+</section>
+
+<section id="location" class="band cream rv">
+ <div class="wrap loc">
+  <img src="assets/images/venue.svg" alt="رسم لقاعة الياسمين">
+  <div class="center-m">
+   <h2 class="h2">مكان فرحتنا</h2>
+   <p class="venue" data-bind="venue"></p>
+   <p class="msg">يسعدنا استقبالكم في أجواء هادئة وأنيقة تليق بفرحتنا.</p>
+   <a class="btn" data-map target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
+  </div>
+ </div>
+</section>
+
+<section id="note" class="band rv">
+ <div class="wrap narrow">
+  <div class="note"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+  <p>لحظاتنا الجميلة نحب أن تبقى ذكرى خاصة بيننا، لذلك نرجو منكم عدم نشر الصور على مواقع التواصل الاجتماعي، شاكرين لكم تفهمكم ومحبتكم.</p></div>
+ </div>
+</section>
+</main>
+
+<footer id="closing" class="rv">
+ <img class="fl fb" src="assets/images/flowers-band.svg" alt="" aria-hidden="true">
+ <div class="wrap narrow center">
+  <p class="dua">بارك الله لكما، وبارك عليكما، وجمع بينكما في خير.</p>
+  <p class="dua">اللهم اجعل بينهما مودة ورحمة، واكتب لهما حياة مليئة بالسكينة والبركة.</p>
+  <h2 class="final ruq">فرحتنا تكمل بوجودكم معنا</h2>
+  <p class="en" data-bind="coupleEn"></p>
+ </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
