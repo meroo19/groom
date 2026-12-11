@@ -1,8 +1,8 @@
 "use strict";
 /* ===== بيانات الدعوة: عدّل من هنا فقط ===== */
 const CONFIG = {
-  groom: { ar: "أحمد محمد رضوان", en: "Ahmed M. Radwan" },
-  bride: { ar: "مريم أشرف أحمد", en: "Mariam Ashraf" },
+  groom: { ar: "أحمد محمد", en: "Ahmed M. Radwan" },
+  bride: { ar: "مريم أشرف", en: "Mariam Ashraf" },
   date: { year: 2026, month: 12, day: 24, hour: 18, minute: 0 }, // الشهر 1-12، الساعة 24
   utcOffset: 2, // توقيت القاهرة (UTC+2 في الشتاء)
   start: "6:00 مساءً",
