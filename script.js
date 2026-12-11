@@ -8,7 +8,6 @@ const CONFIG = {
   date: { year: 2026, month: 12, day: 24, hour: 18, minute: 0 }, // الشهر 1-12، الساعة 24
   utcOffset: 2, // توقيت القاهرة (UTC+2 في الشتاء)
   start: "6:00 مساءً",
-  dinner: "7:30 – 8:00 مساءً",
   venue: "نادي نقابة المهندسين , قاعة الياسمين",
   mapUrl: "https://maps.app.goo.gl/JqmaKJZ2kGxKFoYo6"
 };
@@ -22,7 +21,7 @@ const CONFIG = {
     dayName: days[new Date(Date.UTC(D.year, D.month - 1, D.day)).getUTCDay()],
     dateText: D.day + " " + months[D.month - 1] + " " + D.year,
     coupleEn: CONFIG.groom.en + "  &  " + CONFIG.bride.en,
-    monogram: CONFIG.groom.en.charAt(0) + " ⚭ " + CONFIG.bride.en.charAt(0)
+    monogram: CONFIG.groom.en.charAt(0) + "" + CONFIG.bride.en.charAt(0)
   });
   data.groom.first = CONFIG.groom.ar.split(" ")[0];
   data.bride.first = CONFIG.bride.ar.split(" ")[0];
@@ -31,7 +30,7 @@ const CONFIG = {
     if (v) el.textContent = v;
   });
   document.querySelectorAll("[data-map]").forEach(function (a) { a.href = CONFIG.mapUrl; });
-  document.title = "دعوة زفاف " + data.groom.first + " & " + data.bride.first;
+  document.title = "دعوة خطوبة " + data.groom.first + " & " + data.bride.first;
 
   /* افتتاحية */
   var splash = document.getElementById("splash");
