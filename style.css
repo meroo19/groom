@@ -1,4 +1,4 @@
-:root{--beige:#D8C6AE;--off:#FAF8F3;--cream:#F3EBDD;--yellow:#F5E8B8;--gold:#C6A66B;--ink:#4E4130;--soft:#8A7A63;--ease:cubic-bezier(.4,.1,.2,1)}
+:root{--beige:#D8C6AE;--off:#FAF8F3;--cream:#F3EBDD;--yellow:#F5E8B8;--gold:#777B50;--ink:#4E4130;--soft:#8A7A63;--ease:cubic-bezier(.4,.1,.2,1)}
 @font-face{font-family:"Aref Ruqaa";src:local("Aref Ruqaa"),url(assets/fonts/ArefRuqaa-Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:"Amiri";src:local("Amiri"),url(assets/fonts/Amiri-Regular.ttf);font-display:swap}
 @font-face{font-family:"Tajawal";src:local("Tajawal"),url(assets/fonts/Tajawal-Regular.ttf);font-display:swap}
@@ -86,7 +86,12 @@ h1 em{font:400 1.5rem "Amiri",serif;color:var(--gold);font-style:normal}
 .scroll i{position:absolute;top:6px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:dot 2s infinite}
 @keyframes dot{60%{transform:translateY(12px);opacity:0}}
 /* sections */
-.band{padding:clamp(70px,14vw,130px) 22px;position:relative}
+.band {
+  padding-top: clamp(35px, 7vw, 65px);
+  padding-bottom: clamp(35px, 7vw, 65px);
+
+  position: relative;
+}
 .beige{background:var(--beige);background:linear-gradient(180deg,#E3D5C0,var(--beige))}
 .cream{background:var(--cream)}
 .gold{background:#EADFC2;background:linear-gradient(135deg,var(--yellow),#E9D9A6)}
@@ -120,7 +125,12 @@ h1 em{font:400 1.5rem "Amiri",serif;color:var(--gold);font-style:normal}
 .center-m{text-align:center}
 .venue{font:700 2.2rem "Amiri",serif;margin-bottom:6px}
 .center-m .btn{margin-top:18px}
-.note{background:rgba(245,232,184,.4);border:1px solid rgba(198,166,107,.45);padding:32px 24px;text-align:center}
+.note {
+  background: rgba(119, 123, 80, 0.10);
+  border: 1px solid rgba(119, 123, 80, 0.45);
+  padding: 32px 24px;
+  text-align: center;
+}
 #closing{position:relative;overflow:hidden;padding:clamp(80px,14vw,130px) 22px 150px;background:linear-gradient(180deg,var(--cream),var(--beige));text-align:center}
 .dua{font:clamp(1.25rem,4.6vw,1.5rem)/2.1 "Amiri",serif;margin-bottom:12px}
 .final{font-size:clamp(2.1rem,8vw,3rem);color:var(--gold);margin:26px 0 8px;line-height:1.6}
@@ -215,4 +225,65 @@ body::after {
 .gold,
 #closing {
   background: transparent;
+}
+/* Splash Wedding Monogram */
+#splash .splash-monogram {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  direction: ltr;
+  color: var(--gold);
+  font: 700 2.4rem Georgia, serif;
+  opacity: 0;
+  animation: fade 1.2s .5s forwards;
+}
+
+#splash .splash-monogram img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: transparent;
+}
+/* Reduce spacing between sections */
+.h2 {
+  margin-bottom: 12px;
+}
+
+.divider {
+  margin-bottom: 18px;
+}
+
+.grid3 {
+  margin-top: 20px;
+}
+
+.count {
+  margin-top: 14px;
+}
+
+.loc {
+  gap: 20px;
+}
+
+#closing {
+  padding-top: 65px;
+}
+.monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  direction: ltr;
+  color: var(--gold);
+  font: 700 1.5rem Georgia, serif;
+  text-decoration: none;
+}
+
+.monogram img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
 }
