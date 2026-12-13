@@ -75,3 +75,169 @@ const CONFIG = {
   }
   tick(); timer = setInterval(tick, 1000);
 })();
+
+/* ===== Supabase Photo Upload ===== */
+
+const SUPABASE_URL = "https://mjoqyaedzyzpcstqrgcz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wQcX7Ud8X6Ptfe4P8EsdzA_mYC2C2Bk";
+const BUCKET_NAME = "Engagement photos";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const photoInput = document.getElementById("photoUpload");
+
+// إعدادات رفع الصور
+const MAX_FILES = 10;
+const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15 MB للصورة الأصلية
+const MAX_IMAGE_DIMENSION = 1920;
+const IMAGE_QUALITY = 0.82;
+
+// إنشاء رسالة الحالة أسفل زر الصور
+const uploadStatus = document.createElement("p");
+uploadStatus.id = "uploadStatus";
+uploadStatus.style.cssText = `
+  margin-top: 16px;
+  font: 500 15px Tajawal, sans-serif;
+  color: #777B50;
+  line-height: 1.8;
+  text-align: center;
+`;
+photoInput.insertAdjacentElement("afterend", uploadStatus);
+
+// ضغط الصورة قبل الرفع
+async function compressImage(file) {
+  const imageUrl = URL.createObjectURL(file);
+
+  try {
+    const image = new Image();
+
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = imageUrl;
+    });
+
+    const scale = Math.min(
+      1,
+      MAX_IMAGE_DIMENSION / Math.max(image.width, image.height)
+    );
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve, "image/jpeg", IMAGE_QUALITY);
+    });
+
+    if (!blob) throw new Error("تعذر تجهيز الصورة");
+
+    return blob;
+  } finally {
+    URL.revokeObjectURL(imageUrl);
+  }
+}
+
+// رفع صورة واحدة
+async function uploadOnePhoto(file) {
+  const compressedImage = await compressImage(file);
+
+  const filePath =
+    "uploads/" +
+    crypto.randomUUID() +
+    ".jpg";
+
+  const { error } = await supabaseClient.storage
+    .from(BUCKET_NAME)
+    .upload(filePath, compressedImage, {
+      contentType: "image/jpeg",
+      cacheControl: "3600",
+      upsert: false
+    });
+
+  if (error) throw error;
+}
+
+// استقبال الصور ورفعها
+photoInput.addEventListener("change", async function () {
+  const files = Array.from(this.files || []);
+
+  if (!files.length) return;
+
+  if (files.length > MAX_FILES) {
+    uploadStatus.textContent =
+      `ممكن تختاري لحد ${MAX_FILES} صور في المرة الواحدة.`;
+
+    this.value = "";
+    return;
+  }
+
+  const invalidFile = files.find(file =>
+    !file.type.startsWith("image/") ||
+    file.size > MAX_FILE_SIZE
+  );
+
+  if (invalidFile) {
+    uploadStatus.textContent =
+      "في صورة غير مدعومة أو حجمها أكبر من 15 ميجابايت.";
+
+    this.value = "";
+    return;
+  }
+
+  this.disabled = true;
+
+  let completed = 0;
+  let failed = 0;
+  let nextIndex = 0;
+
+  uploadStatus.textContent =
+    `جاري رفع ${files.length} صور... برجاء الانتظار `;
+
+  // رفع صورتين بالتوازي
+  async function worker() {
+    while (nextIndex < files.length) {
+      const index = nextIndex++;
+
+      try {
+        await uploadOnePhoto(files[index]);
+        completed++;
+      } catch (error) {
+        console.error("Photo upload error:", error);
+
+uploadStatus.textContent =
+  "سبب فشل الرفع: " + (error.message || error);
+
+failed++;
+      }
+
+      uploadStatus.textContent =
+        `تم رفع ${completed} من ${files.length} صور...`;
+    }
+  }
+
+  try {
+    await Promise.all([
+      worker(),
+      worker()
+    ]);
+
+    if (failed === 0) {
+      uploadStatus.textContent =
+        `تم رفع جميع الصور بنجاح شكرًا لمشاركتكم فرحتنا.`;
+    } else {
+      uploadStatus.textContent =
+        `تم رفع ${completed} صور، وتعذر رفع ${failed} صور. يمكنكم المحاولة مرة أخرى.`;
+    }
+  } finally {
+    this.disabled = false;
+    this.value = "";
+  }
+});
+

@@ -1,7 +1,5 @@
 :root{--beige:#D8C6AE;--off:#FAF8F3;--cream:#F3EBDD;--yellow:#F5E8B8;--gold:#777B50;--ink:#4E4130;--soft:#8A7A63;--ease:cubic-bezier(.4,.1,.2,1)}
-@font-face{font-family:"Aref Ruqaa";src:local("Aref Ruqaa"),url(assets/fonts/ArefRuqaa-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:"Amiri";src:local("Amiri"),url(assets/fonts/Amiri-Regular.ttf);font-display:swap}
-@font-face{font-family:"Tajawal";src:local("Tajawal"),url(assets/fonts/Tajawal-Regular.ttf);font-display:swap}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--off);color:var(--ink);font:400 1.05rem/2 "Tajawal",sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -227,16 +225,44 @@ body::after {
   background: transparent;
 }
 /* Splash Wedding Monogram */
-#splash .splash-monogram {
-  position: relative;
-  z-index: 2;
+/* Wedding Monogram */
+
+.splash-monogram,
+.monogram {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  flex-direction: row;
   direction: ltr;
+  gap: 0;
   color: var(--gold);
-  font: 700 2.4rem Georgia, serif;
+  text-decoration: none;
+}
+
+.monogram-letters {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.monogram-letters span:first-child {
+  font-size: 1em;
+}
+
+.monogram-letters span:last-child {
+  font-size: 0.85em;
+  transform: translateY(5px);
+}
+
+/* Splash Logo */
+#splash .splash-monogram {
+  position: relative;
+  z-index: 2;
+  font-size: 2.4rem;
   opacity: 0;
   animation: fade 1.2s .5s forwards;
 }
@@ -245,45 +271,73 @@ body::after {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  background: transparent;
-}
-/* Reduce spacing between sections */
-.h2 {
-  margin-bottom: 12px;
 }
 
-.divider {
-  margin-bottom: 18px;
-}
-
-.grid3 {
-  margin-top: 20px;
-}
-
-.count {
-  margin-top: 14px;
-}
-
-.loc {
-  gap: 20px;
-}
-
-#closing {
-  padding-top: 65px;
-}
+/* Navbar Logo */
 .monogram {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  direction: ltr;
-  color: var(--gold);
-  font: 700 1.5rem Georgia, serif;
-  text-decoration: none;
+  font-size: 1.5rem;
 }
 
 .monogram img {
   width: 25px;
   height: 25px;
   object-fit: contain;
+}
+/* Photo Upload Button */
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 30px;
+  background: var(--gold);
+  color: white;
+  border-radius: 40px;
+  font: 500 1.05rem "Tajawal", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(119, 123, 80, .2);
+  animation: gentleBounce 2.5s ease-in-out infinite;
+  transition: .3s ease;
+}
+
+.upload-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(119, 123, 80, .3);
+}
+
+.upload-btn span {
+  font-size: 1.2rem;
+}
+
+@keyframes gentleBounce {
+  0%, 75%, 100% {
+    transform: translateY(0);
+  }
+  85% {
+    transform: translateY(-7px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+}
+.upload-btn svg {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  color: #FAF8F3;
+  stroke: currentColor;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+.quote-icon {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin: 12px auto;
+  fill: none;
+  stroke: #F47755;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
