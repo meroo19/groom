@@ -1,5 +1,4 @@
 :root{--beige:#D8C6AE;--off:#FAF8F3;--cream:#F3EBDD;--yellow:#F5E8B8;--gold:#777B50;--ink:#4E4130;--soft:#8A7A63;--ease:cubic-bezier(.4,.1,.2,1)}
-
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--off);color:var(--ink);font:400 1.05rem/2 "Tajawal",sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
