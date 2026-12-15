@@ -340,3 +340,521 @@ body::after {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* ===== Wedding lace hero + floating flower layer ===== */
+:root {
+  --lace-ink: #62543e;
+  --lace-gold: #b49a62;
+  --flower-opacity: .42;
+}
+
+/* Hide the old loading-logo splash: the invitation itself is now the first screen. */
+#splash { display: none !important; }
+
+/* Keep the first screen clean; reveal the navigation after the first scroll. */
+header {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease, background .5s var(--ease);
+}
+header.sc {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Invitation cover is the actual hero section. */
+#hero {
+  min-height: 100svh;
+  height: 100svh;
+  padding: 18px 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(255,255,255,.8), rgba(243,235,221,.68));
+  perspective: 1200px;
+}
+
+#hero .hero-card {
+  position: relative;
+  isolation: isolate;
+  width: min(430px, 100%);
+  height: min( min(860px, 94svh), 920px );
+  min-height: 560px;
+  max-height: 94svh;
+  aspect-ratio: 9 / 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(42px, 8vh, 76px) 28px clamp(38px, 7vh, 66px);
+  text-align: center;
+  color: var(--lace-ink);
+  background: #f7f1e7 url("assets/images/lace-invitation-bg.jpg") center / 100% 100% no-repeat;
+  box-shadow: 0 18px 50px rgba(92, 75, 48, .16), 0 2px 8px rgba(92,75,48,.08);
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  transition: box-shadow .3s ease;
+}
+
+#hero .cover-bism {
+  margin: 0;
+  padding: 5px 16px;
+  border: 1px solid rgba(180,154,98,.62);
+  border-radius: 30px;
+  background: rgba(255,253,247,.78);
+  color: #5f523d;
+  font: 700 clamp(.95rem, 3.5vw, 1.12rem) "Amiri", serif;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(130,106,65,.08);
+}
+
+#hero .cover-center {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  margin-block: auto;
+  padding: 18px 0;
+}
+
+#hero .cover-eyebrow {
+  color: #9b8350;
+  font: 700 clamp(.9rem, 3.2vw, 1.08rem) "Amiri", serif;
+}
+
+#hero .cover-names {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  color: #30291f;
+  font: 700 clamp(2.1rem, 8vw, 3.1rem)/1.25 "Aref Ruqaa", "Amiri", serif;
+}
+
+#hero .cover-names em {
+  color: #a58a52;
+  font: 400 1.35rem "Amiri", serif;
+  font-style: normal;
+  line-height: 1.25;
+}
+
+#hero .cover-date {
+  margin: 0;
+  padding: 7px 22px;
+  border: 1px solid rgba(180,154,98,.7);
+  border-radius: 30px;
+  background: rgba(255,253,247,.8);
+  color: #5f523d;
+  font: 700 clamp(1rem, 3.6vw, 1.18rem) "Amiri", serif;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(130,106,65,.08);
+}
+
+#hero .cover-scroll {
+  position: absolute;
+  bottom: 14px;
+  inset-inline: 0;
+  color: #887448;
+  font: 500 .82rem "Tajawal", sans-serif;
+  letter-spacing: .02em;
+  opacity: .85;
+  animation: coverHint 2.2s ease-in-out infinite;
+}
+@keyframes coverHint {
+  0%, 100% { transform: translateY(0); opacity: .7; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+
+/* The background flowers stay behind the sections and float very gently. */
+.flower-drift {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flower-drift img {
+  position: absolute;
+  width: clamp(54px, 9vw, 112px);
+  height: auto;
+  opacity: var(--flower-opacity);
+  filter: sepia(.22) saturate(.78) hue-rotate(8deg) drop-shadow(0 5px 8px rgba(113,94,54,.08));
+  animation: flowerFloat 12s ease-in-out infinite;
+}
+.flower-drift img:nth-child(1) { top: 13%; right: 3%; transform: rotate(-12deg); }
+.flower-drift img:nth-child(2) { top: 43%; left: 2%; width: clamp(42px, 7vw, 82px); animation-delay: -4s; }
+.flower-drift img:nth-child(3) { bottom: 13%; right: 8%; width: clamp(46px, 7.5vw, 90px); animation-delay: -8s; }
+.flower-drift img:nth-child(4) { top: 72%; left: 9%; width: clamp(38px, 6vw, 72px); animation-delay: -2s; }
+@keyframes flowerFloat {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -13px; rotate: 5deg; }
+}
+
+/* Remove the previous oversized fixed branch so it doesn't compete with the new flower layer. */
+body::after { content: none !important; }
+#hero .fl { display: none !important; }
+
+@media (max-width: 420px) {
+  #hero { padding: 10px; }
+  #hero .hero-card {
+    width: min(100%, 390px);
+    min-height: 0;
+    height: min(92svh, 790px);
+    padding: 42px 22px 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero .cover-scroll, .flower-drift img { animation: none !important; }
+}
+
+
+/* ===== Exact lace-cover layout + two-leaf opening ===== */
+#hero {
+  min-height: 100svh;
+  height: 100svh;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1800px;
+  background: #f4f0e8;
+}
+
+#hero .hero-card {
+  position: relative;
+  isolation: isolate;
+  width: min( min(520px, 92vw), 48svh );
+  width: min(520px, 92vw);
+  height: min(96svh, 980px);
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: 0 16px 45px rgba(84, 70, 48, .16);
+  transform-style: preserve-3d;
+  transition: transform .5s ease, filter .5s ease, opacity .5s ease;
+}
+
+#hero .cover-door {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50.15%;
+  background-image: url("assets/images/lace-invitation-bg.jpg");
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transition: transform 1.45s cubic-bezier(.72, 0, .22, 1), box-shadow 1.2s ease;
+  will-change: transform;
+}
+#hero .cover-door-left {
+  left: 0;
+  background-position: left center;
+  transform-origin: left center;
+  border-inline-start: 1px solid rgba(174,145,86,.2);
+}
+#hero .cover-door-right {
+  right: 0;
+  background-position: right center;
+  transform-origin: right center;
+  border-inline-end: 1px solid rgba(174,145,86,.2);
+}
+#hero .hero-card.opened .cover-door-left {
+  transform: perspective(1400px) rotateY(-108deg);
+  box-shadow: 18px 4px 28px rgba(71, 57, 37, .14);
+}
+#hero .hero-card.opened .cover-door-right {
+  transform: perspective(1400px) rotateY(108deg);
+  box-shadow: -18px 4px 28px rgba(71, 57, 37, .14);
+}
+
+#hero .cover-copy {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14% 9% 10%;
+  text-align: center;
+  color: #342d22;
+  pointer-events: none;
+  transition: opacity .55s ease, transform .8s ease;
+}
+#hero .hero-card.opened .cover-copy {
+  opacity: 0;
+  transform: scale(.94);
+}
+#hero .cover-bism {
+  margin: 0;
+  width: min(72%, 270px);
+  padding: 5px 12px 7px;
+  border: 1px solid rgba(177,151,95,.78);
+  border-radius: 40px;
+  background: rgba(255,253,248,.94);
+  color: #302a21;
+  font: 700 clamp(.95rem, 3vw, 1.2rem)/1.45 "Amiri", serif;
+  box-shadow: 0 2px 7px rgba(98,78,40,.12);
+}
+#hero .cover-center {
+  width: 100%;
+  min-height: 36%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: auto 0;
+  padding: 0 7%;
+  pointer-events: none;
+}
+#hero .cover-eyebrow {
+  color: #9b8045;
+  font: 700 clamp(.88rem, 2.8vw, 1.12rem) "Amiri", serif;
+}
+#hero .cover-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  color: #282219;
+  font: 700 clamp(2.2rem, 7vw, 3.35rem)/1.14 "Aref Ruqaa", "Amiri", serif;
+}
+#hero .cover-names em {
+  display: block;
+  color: #a58a52;
+  font: 400 clamp(1.15rem, 3.4vw, 1.55rem)/1.2 "Amiri", serif;
+  font-style: normal;
+}
+#hero .cover-date {
+  margin: 0 0 7%;
+  width: min(78%, 300px);
+  padding: 6px 12px;
+  border: 1px solid rgba(177,151,95,.8);
+  border-radius: 40px;
+  background: rgba(255,253,248,.96);
+  color: #302a21;
+  font: 700 clamp(.92rem, 2.9vw, 1.16rem)/1.5 "Amiri", serif;
+  box-shadow: 0 2px 7px rgba(98,78,40,.12);
+}
+#hero .cover-date b {
+  display: block;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+#hero .cover-open {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 3.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 205px;
+  padding: 9px 20px 10px;
+  border: 1px solid rgba(177,151,95,.9);
+  border-radius: 40px;
+  background: rgba(255,253,248,.97);
+  color: #443a29;
+  font: 700 1rem "Amiri", serif;
+  box-shadow: 0 3px 12px rgba(90,70,35,.13);
+  cursor: pointer;
+  transition: opacity .35s ease, transform .35s ease, background .35s ease;
+}
+#hero .cover-open i {
+  color: #aa8b47;
+  font-size: .58rem;
+  font-style: normal;
+}
+#hero .cover-open:hover {
+  background: #fff;
+  transform: translateX(-50%) translateY(-2px);
+}
+#hero .hero-card.opened .cover-open {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Flowers: more scattered, smaller and softer so they remain background decoration. */
+.flower-drift img {
+  width: clamp(38px, 6vw, 76px);
+  opacity: .27;
+  filter: sepia(.35) saturate(.68) hue-rotate(4deg) drop-shadow(0 3px 7px rgba(113,94,54,.07));
+}
+.flower-drift img:nth-child(1) { top: 7%; right: 4%; }
+.flower-drift img:nth-child(2) { top: 19%; left: 5%; width: clamp(30px, 4.5vw, 58px); animation-delay: -3s; }
+.flower-drift img:nth-child(3) { top: 35%; right: 8%; width: clamp(34px, 5vw, 62px); animation-delay: -7s; }
+.flower-drift img:nth-child(4) { top: 49%; left: 3%; animation-delay: -1s; }
+.flower-drift img:nth-child(5) { top: 63%; right: 3%; width: clamp(32px, 4.5vw, 58px); animation-delay: -5s; }
+.flower-drift img:nth-child(6) { top: 76%; left: 8%; width: clamp(30px, 4vw, 54px); animation-delay: -9s; }
+.flower-drift img:nth-child(7) { bottom: 5%; right: 18%; animation-delay: -4s; }
+.flower-drift img:nth-child(8) { top: 88%; left: 35%; width: clamp(26px, 3.8vw, 48px); animation-delay: -6s; }
+
+@media (max-width: 520px) {
+  #hero { padding: 8px; }
+  #hero .hero-card {
+    width: min(92vw, 440px);
+    height: min(94svh, 850px);
+  }
+  #hero .cover-copy { padding: 15% 8% 10%; }
+  #hero .cover-date { margin-bottom: 9%; }
+  #hero .cover-open { bottom: 4%; min-width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero .cover-door, #hero .cover-copy, #hero .cover-open { transition-duration: .01ms !important; }
+  .flower-drift img { animation: none !important; }
+}
+
+/* ===== Final unified theme (lace + gold) ===== */
+:root{--gold:#A58A52;--ink:#3f3626;--soft:#7d6e57;--cream:#F4EDE0;--line:rgba(165,138,82,.55)}
+body.locked{overflow:hidden}
+
+/* --- Cover: card keeps the exact image ratio, everything scales with the card --- */
+#hero{padding:10px;background:radial-gradient(ellipse at 50% 40%,#fff,#F4EFE6 75%)}
+#hero .hero-card{container-type:inline-size;width:min(520px,94vw,calc(94svh * .5619));height:auto;max-height:none;aspect-ratio:545/970}
+#hero .cover-inside{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff,#F4EDE0)}
+#hero .cover-inside span{font:700 7cqw "Aref Ruqaa","Amiri",serif;color:var(--gold);opacity:0;transition:opacity 1s .45s}
+#hero .hero-card.opened .cover-inside span{opacity:1}
+#hero .cover-copy{display:block;padding:0}
+#hero .cover-bism,#hero .cover-date,#hero .cover-open,#hero .cover-center{position:absolute;left:50%;margin:0;translate:-50% -50%;transform:none}
+#hero .cover-bism,#hero .cover-date,#hero .cover-open{border:1px solid var(--line);border-radius:40px;background:rgba(255,253,248,.97);box-shadow:0 2px 8px rgba(98,78,40,.14),inset 0 0 0 2px rgba(255,255,255,.8);color:var(--ink);white-space:nowrap;line-height:1.5;display:flex;align-items:center;justify-content:center}
+#hero .cover-bism{top:18.5%;width:42%;padding:.1em 0 .25em;font:700 3.6cqw "Amiri",serif}
+#hero .cover-date{top:75.6%;width:45%;padding:.15em 0 .3em;gap:.5em;font:700 3.5cqw "Amiri",serif}
+#hero .cover-date b{display:inline;letter-spacing:0}
+#hero .cover-open{top:92.5%;width:45%;min-width:0;bottom:auto;padding:.2em 0 .35em;gap:.7em;font:700 3.7cqw "Amiri",serif}
+#hero .cover-open:hover{transform:none;translate:-50% calc(-50% - 2px)}
+#hero .cover-center{top:46.9%;width:36%;min-height:0;padding:0;gap:0}
+#hero .cover-eyebrow{font:700 2.7cqw "Amiri",serif;color:var(--gold)}
+#hero .cover-names{font:700 8.4cqw/1.12 "Aref Ruqaa","Amiri",serif;color:#2c251a}
+#hero .cover-names em{display:flex;align-items:center;gap:1.6cqw;font-size:4.4cqw;color:var(--gold)}
+#hero .cover-names em::before,#hero .cover-names em::after{content:"";width:6cqw;height:1px;background:var(--line)}
+@media (max-width:520px){#hero .hero-card{width:min(94vw,calc(94svh * .5619));height:auto}#hero .cover-open{min-width:0;bottom:auto}#hero .cover-copy{padding:0}}
+
+/* --- Shared shapes: arches, double borders, gold diamond --- */
+.btn,.upload-btn{background:var(--gold);border-color:var(--gold)}
+.btn:hover{color:var(--gold)}
+.h2::after{content:"◆";display:block;width:130px;margin:6px auto 0;font-size:.38em;line-height:1;color:var(--gold);background:linear-gradient(90deg,transparent,var(--line) 38%,transparent 38%,transparent 62%,var(--line) 62%,transparent) center/100% 1px no-repeat}
+.bism{display:inline-block;padding:2px 24px 6px;border:1px solid var(--line);border-radius:40px;background:rgba(255,253,248,.9);color:var(--ink);font-weight:700}
+.cream{background:rgba(255,253,248,.55)}
+.gold{background:linear-gradient(180deg,rgba(236,226,198,.6),rgba(236,226,198,.25))}
+.info{background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:130px 130px 20px 20px;padding:46px 20px 30px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.75),inset 0 0 0 6px rgba(165,138,82,.22)}
+.info svg{width:58px;height:58px;padding:14px;border:1px solid var(--line);border-radius:50%;background:#fff;margin-bottom:14px}
+.count div{border-radius:40px 40px 16px 16px;background:rgba(255,253,248,.85);border-color:var(--line);box-shadow:inset 0 0 0 4px rgba(255,255,255,.7)}
+.loc img{padding:10px;border:1px solid var(--line);border-radius:200px 200px 18px 18px;background:rgba(255,253,248,.9)}
+.note{border-radius:28px;background:rgba(255,253,248,.88);border:1px solid var(--line);box-shadow:inset 0 0 0 6px rgba(255,255,255,.75),inset 0 0 0 7px rgba(165,138,82,.22)}
+.note svg,.quote-icon{stroke:var(--gold)}
+.msg b,.final,.ayah cite{color:var(--gold)}
+
+/* ===== Round 2: click-anywhere, flying branch, olive headings ===== */
+:root{--title:#777B50;--blur-branch:1.6px;--blur-flowers:1px}
+#hero .hero-card:not(.opened){cursor:pointer}
+#hero{background:transparent}
+
+/* الفرع الورد المتحرك (رجع تاني) + بلور خفيف */
+body::after{
+  content:"" !important;
+  position:fixed;top:-10px;right:-10px;
+  width:min(62vw,420px);height:min(85vw,570px);
+  z-index:-1;pointer-events:none;opacity:.92;
+  background:url("assets/images/flowers-corner.svg") top right/100% 100% no-repeat;
+  filter:blur(var(--blur-branch));
+  transform-origin:top right;
+  animation:fixedBranch 6s ease-in-out infinite;
+}
+.flower-drift img{filter:blur(var(--blur-flowers)) sepia(.35) saturate(.68) hue-rotate(4deg)}
+
+/* ألوان العناوين */
+h1,h2,.h2,.info h3,.final,#hero .cover-names,#hero .cover-inside span{color:var(--title)}
+.h2::after{color:var(--title);background:linear-gradient(90deg,transparent,rgba(119,123,80,.5) 38%,transparent 38%,transparent 62%,rgba(119,123,80,.5) 62%,transparent) center/100% 1px no-repeat}
+
+/* ===== Round 3: same olive button for map + photo upload ===== */
+.btn,.upload-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:0;padding:12px 30px;border:0;border-radius:40px;
+  background:#777B50;color:#fff;font:500 1.05rem "Tajawal",sans-serif;
+  text-decoration:none;cursor:pointer;
+  box-shadow:0 6px 18px rgba(119,123,80,.2);
+  animation:gentleBounce 2.5s ease-in-out infinite;
+  transition:.3s ease;
+}
+.btn:hover,.upload-btn:hover{background:#777B50;color:#fff;transform:translateY(-4px);box-shadow:0 10px 24px rgba(119,123,80,.3)}
+
+/* ===== Round 4: mobile sizing ===== */
+html,body{overflow-x:hidden}
+img,svg{max-width:100%}
+.band,#closing{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+@media (max-width:520px){
+  body::after{width:46vw;height:62vw;opacity:.85}
+  .ayah{font-size:1.22rem;line-height:2.1}
+  .bism{font-size:1.05rem}
+  .msg{font-size:1rem;line-height:1.9}
+  .grid3{gap:14px;margin-top:22px}
+  .info{border-radius:90px 90px 18px 18px;padding:38px 16px 24px}
+  .info svg{width:52px;height:52px;padding:12px}
+  .count{gap:8px}
+  .count div{border-radius:28px 28px 12px 12px;padding:12px 0 8px}
+  .count b{font-size:1.6rem}
+  .count span{font-size:.8rem}
+  .loc{gap:22px}
+  .loc img{width:min(100%,300px);border-radius:150px 150px 16px 16px}
+  .venue{font-size:1.6rem;line-height:1.6}
+  .note{padding:26px 18px;border-radius:24px}
+  .note p{font-size:.98rem;line-height:2}
+  .btn,.upload-btn{padding:12px 26px;font-size:1rem}
+  .final{font-size:1.9rem}
+}
+@media (max-width:340px){
+  .band,#closing{padding-left:14px;padding-right:14px}
+  .ayah{font-size:1.1rem}
+  .h2{font-size:1.5rem}
+  .count b{font-size:1.35rem}
+  .venue{font-size:1.4rem}
+}
+
+/* ===== Round 5: details cards side by side on every screen ===== */
+.grid3{grid-template-columns:repeat(3,1fr);align-items:stretch}
+@media (max-width:520px){
+  .grid3{gap:8px}
+  .info{border-radius:60px 60px 14px 14px;padding:26px 6px 16px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),inset 0 0 0 4px rgba(165,138,82,.22)}
+  .info svg{width:38px;height:38px;padding:9px;margin-bottom:8px}
+  .info h3{font-size:.9rem;margin-bottom:6px}
+  .info p{font-size:.74rem;line-height:1.7}
+  .info p b{font-size:.8rem}
+}
+@media (max-width:340px){
+  .grid3{gap:6px}
+  .info p{font-size:.68rem}
+  .info h3{font-size:.82rem}
+}
+
+/* ===== Round 6: spinning lace medallion (text stays still) ===== */
+#hero .cover-spin{
+  position:absolute;z-index:2;pointer-events:none;
+  top:46.9%;left:49.9%;width:77.8%;aspect-ratio:1;translate:-50% -50%;
+  background:url("assets/images/doily-spin.webp") center/100% 100% no-repeat;
+  border-radius:50%;
+  animation:doilySpin 90s linear infinite;
+  transition:opacity .35s ease;
+}
+#hero .hero-card.opened .cover-spin{opacity:0}
+@keyframes doilySpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#hero .cover-spin{animation:none!important}}
+
+/* ===== Round 7: lace fills the whole screen ===== */
+#hero{position:relative;overflow:hidden;min-height:100svh;padding:0;display:grid;place-items:center;background:#EFE9DD}
+/* خلفية الدانتيل بلور تغطي الشاشة (بتبان بس لو الكارت مش مغطي كل حاجة) */
+#hero::before{content:"";position:absolute;inset:-30px;background:url("assets/images/lace-invitation-bg.jpg") center/cover no-repeat;filter:blur(14px);transform:scale(1.05)}
+#hero .hero-card{position:relative;z-index:1}
+/* موبايل/شاشات طويلة: الصورة تملا الشاشة كلها (cover) */
+@media (max-aspect-ratio:5/8){
+  #hero{height:100svh}
+  #hero .hero-card{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,calc(100svh * .5619));height:auto;border:0;border-radius:0;box-shadow:none}
+}
